@@ -1,0 +1,138 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: rgb(245, 231, 212);
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "main main"
+    "footer footer";
+  grid-template-columns: 1fr;/* bara en kolumn som fyller hela bredden */
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+}
+
+/* Header: logga vänster, nav höger — båda vänsterställda */
+.header {
+  grid-area: header;
+  display: grid;
+  grid-template-columns: auto 1fr; /*kol1: logga, kol2: nav */
+  align-items: center;
+  justify-items: start; /*innehåll vänster i respektive cell */
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  background-color: #fff;
+  border-bottom: 2px solid orange;
+}
+
+/* Loggan */
+.nav__logo img {
+  display: block;
+  max-width: 350px;
+  margin-left: -270px;
+}
+
+/* navigationen */
+.nav {
+  display: flex;
+  justify-content: flex-start;/* tryck allt till vänster */
+  gap: 1rem;  /* lite luft mellan länkarna */
+}
+
+.nav__item {
+  list-style: none;
+  display: none;
+  gap: 10px;
+}
+
+.nav__link a {
+  text-decoration: none;
+  color: black;
+  font-weight: bold;
+}
+
+.nav__link .active {
+  background-color: rgb(110, 219, 255);
+  display: block; /* gör länken till block */
+  height: 100%; /* fyll hela höjden av menyraden */
+  padding: 1rem; /* lite luft runt texten */
+  text-decoration: none;
+  color: black;
+}
+
+.main {
+  grid-area: main;
+  background-color: rgb(255, 255, 255);
+  border: none;
+  display: grid;
+  grid-template-areas:
+    "picture"
+    "text";
+  grid-template-columns: 1fr;
+}
+
+.main__picture {
+  background: url('/images/main-picture.png') no-repeat center/cover;
+  color: white;
+  width: 100%; /* fyller hela bredden */
+  min-height: 60vh; /* höjd så att bilden syns ordentligt */
+  margin: 0; /* ta bort ev. mellanrum */
+  grid-column: 1 / -1; /* om du använder CSS Grid: låt den spänna över alla kolumner */
+}
+
+.main__text {
+  grid-area: text;
+  padding: 10px 10px 10px 10px;
+}
+
+.main__text__top {
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.main__picture {
+  grid-area: picture;
+}
+
+span {
+  font-weight: bold;
+}
+
+h1 {
+  font-size: 22px;
+}
+
+.main__text__content {
+  display: inline-block;
+  max-width: 469px;
+  margin-top: 15px;
+}
+
+.button__new {
+  background-color: rgb(110, 219, 255);
+  display: inline-block;
+  width: 300px;
+  border: none;
+  padding: 10px;
+  margin: 10px;
+  text-align: left;
+}
+
+.footer {
+  grid-area: footer;
+  background-color: blueviolet;
+  border: 2px solid black;
+}
+
+@media (min-width: 700px) {
+  .nav__item {
+    display: flex;
+    justify-content: space-between;
+    list-style: none;
+    gap: 10px;
+  }
+}
